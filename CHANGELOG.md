@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.18.1 — 2026-11-30
+## v0.19.0 — 2026-11-30
 
-- `ChaperoneUnits`: `MPa` (megapascal), the stress unit of the finite-element KPIs Chaperone checks (`FieldKpi`, v0.18.0). The SI library of SysML v2 has `Pa` but not this prefixed form, so a quantity written `[MPa]` did not resolve. The Modelica side is Requirements `Units.Conversions.from_MPa` / `to_MPa` (MBILLC/Requirements#28).
+- `ChaperoneUnits`: `MPa` (megapascal), the stress unit of the finite-element KPIs Chaperone checks (`FieldKpi`, v0.18.0). The SI library of SysML v2 has `Pa` but not this prefixed form, so a quantity written `[MPa]` did not resolve. The Modelica side is Requirements `Units.Conversions.from_MPa` / `to_MPa` (MBILLC/Requirements#28). The version follows the Requirements library the corpus uses, 0.19.0.
 
 ## v0.18.0 — 2026-11-30
 
