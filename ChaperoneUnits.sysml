@@ -12,6 +12,7 @@ package ChaperoneUnits {
 
     attribute <ms> millisecond : DurationUnit { :>> unitConversion : ConversionByConvention { :>> referenceUnit = s; :>> conversionFactor = 0.001; } }
     attribute <kPa> kilopascal : PressureUnit { :>> unitConversion : ConversionByConvention { :>> referenceUnit = Pa; :>> conversionFactor = 1000.0; } }
+    attribute <MPa> megapascal : PressureUnit { :>> unitConversion : ConversionByConvention { :>> referenceUnit = Pa; :>> conversionFactor = 1000000.0; } }
     attribute bar : PressureUnit { :>> unitConversion : ConversionByConvention { :>> referenceUnit = Pa; :>> conversionFactor = 100000.0; } }
     attribute <mbar> millibar : PressureUnit { :>> unitConversion : ConversionByConvention { :>> referenceUnit = Pa; :>> conversionFactor = 100.0; } }
     attribute <kft> kilofoot : LengthUnit { :>> unitConversion : ConversionByConvention { :>> referenceUnit = m; :>> conversionFactor = 304.8; } }
