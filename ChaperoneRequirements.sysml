@@ -53,6 +53,12 @@ package ChaperoneRequirements {
         in attribute y;
         return attribute result;
     }
+    calc def LimitCurve {
+        doc /* the limit of the DATA node table (a limit curve), read at x. */
+        in attribute table;
+        in attribute x;
+        return attribute result;
+    }
     calc def Derivative {
         doc /* the derivative of x. */
         in attribute x;

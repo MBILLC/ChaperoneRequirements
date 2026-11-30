@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.19.1 — 2026-11-30
+
+- `calc def LimitCurve(table, x)`: the limit of a DATA node of KIND `limit_curve`, (x, limit) rows read linearly at x; outside its range the requirement is not applicable. It is the one-signal counterpart of `LimitTable(table, x, y)`: `require constraint { plant.'the tip vibration amplitude' <= LimitCurve("DATA-FS-CL-AmplitudeLimit", plant.'the excitation frequency') }` (Chaperone, `Planning/FIELD_SOLVER_PLAN.md` G1: a harmonic amplitude against a limit over the excitation frequency). No requirement shape changed: it is a limit inside the `hold` comparison, like `LimitTable`. The Modelica side is MSL's `CombiTable1Ds` (the Requirements library gains no block).
+
 ## v0.19.0 — 2026-11-30
 
 - `ChaperoneUnits`: `MPa` (megapascal), the stress unit of the finite-element KPIs Chaperone checks (`FieldKpi`, v0.18.0). The SI library of SysML v2 has `Pa` but not this prefixed form, so a quantity written `[MPa]` did not resolve. The Modelica side is Requirements `Units.Conversions.from_MPa` / `to_MPa` (MBILLC/Requirements#28). The version follows the Requirements library the corpus uses, 0.19.0.
