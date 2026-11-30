@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.0 — unreleased
+
+- Binding patterns (Chaperone, `Planning/FIELD_SOLVER_PLAN.md`): `attribute def FieldKpi`, a signal that is a key performance indicator of a field-solver (CFD, finite-element) result -- its quantity, region, operator, reduction over iterations or time, unit, one extraction per solver tool (solver-neutral: `<tool>: <extractor> [sha256 <hex>]`), and, where they apply, the conversion, the convergence criterion, the stress measure, the averaging, the singularity treatment and the frequency band. A subject attribute owns one usage of it; a usage that leaves a mandatory attribute unbound is refused. `attribute def Uncertainty` (lower and upper half-widths in the value's unit, confidence, method, note; `Planning/UNCERTAINTY_PLAN.md`) is its optional `uncertainty` slot and usable on any signal; `enum def UncertaintyMethod` is the uncertainty plan's list of methods. `PATTERNS.md` gains a table of the binding patterns and keeps the paragraph on comparisons (now written by the generator); `examples/FieldKpi.sysml`. No requirement shape changed; the Modelica Requirements library gains no block (its `Units.Conversions.from_MPa` / `to_MPa` serve the stress unit).
+
 ## v0.17.0 — 2026-11-18
 
 - `ChaperoneMetadata`: `ChaperoneActivity` gets `inspectedItem` (`item` is a keyword), `expectedType` and `connectedTo`, the fields `ITEM`, `EXPECTED_TYPE` and `CONNECTED_TO` of an Inspection activity that Chaperone checks against the plant's Modelica source (architectural requirements verified by inspection; Chaperone `Planning/MODELICA_TRACEABILITY_PLAN.md`, item 1). Multi-line values (one name per line) are one string, as `description` is. No requirement shape changed; the Modelica Requirements library is not affected.

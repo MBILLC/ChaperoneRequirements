@@ -108,6 +108,35 @@ package ChaperoneRequirements {
     requirement def AllOf :> TimedRequirement { doc /* Every nested requirement holds: <response> and <response>. */ }
     requirement def AnyOf :> TimedRequirement { doc /* Some nested requirement holds: <response> or <response>. */ }
 
+    enum def UncertaintyMethod { gridConvergence; monteCarlo; polynomialChaos; statedEstimate; other; }
+    attribute def Uncertainty {
+        doc /* The true value lies in [value - lower, value + upper] with probability confidence; lower and upper
+             * are half-widths, >= 0, in the value's unit (Planning/UNCERTAINTY_PLAN.md, decision D4). */
+        attribute lower : ScalarQuantityValue[1];
+        attribute upper : ScalarQuantityValue[1];
+        attribute confidence : Real[0..1];
+        attribute method : UncertaintyMethod[0..1];
+        attribute note : String[0..1];
+    }
+
+    attribute def FieldKpi {
+        doc /* A signal that is a key performance indicator of a field-solver result: operator applied to quantity over region, reduced over iterations or time by reduction, reported in unit, extracted by one extractor per tool. */
+        attribute quantity : String[1];
+        attribute region : String[1..*];
+        attribute operator : String[1];
+        attribute reduction : String[0..1];
+        attribute unit : String[1];
+        attribute extraction : String[1..*];
+        attribute conversion : String[0..1];
+        attribute convergence : String[0..1];
+        attribute measure : String[0..1];
+        attribute averaging : String[0..1];
+        attribute singularity : String[0..1];
+        attribute frequencyBand : String[0..1];
+        attribute uncertainty : Uncertainty[0..1];
+        attribute description : String[0..1];
+    }
+
     requirement def Hold :> ExcursionRequirement {
         doc /* [state] shall be ... / shall remain within ... [, except for at most [budget] ...] */
     }
