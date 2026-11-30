@@ -27,7 +27,7 @@ jobs:
           python "$RUNNER_TEMP/kernel/install.py" --sys-prefix --library-path="$RUNNER_TEMP/kernel/sysml/sysml.library"
       - name: Load the library and the examples, export the JSON
         run: |
-          python tools/pilot_check.py ChaperoneMetadata.sysml ChaperoneUnits.sysml ChaperoneRequirements.sysml examples/Example.sysml examples/ExampleLibrary.sysml examples/Derivation.sysml --export Example --export ExampleLibrary --export DerivationExample
+          python tools/pilot_check.py ChaperoneMetadata.sysml ChaperoneUnits.sysml ChaperoneRequirements.sysml examples/Example.sysml examples/ExampleLibrary.sysml examples/Derivation.sysml examples/FieldKpi.sysml --export Example --export ExampleLibrary --export DerivationExample --export FieldKpiExample
       - uses: actions/upload-artifact@v7
         if: always()
         with:

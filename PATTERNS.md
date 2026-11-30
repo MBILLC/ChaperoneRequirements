@@ -43,3 +43,12 @@ A comparison on a Real has only `<=` and `>=`: in the phrases below, `below` mea
 | `GainWithinCurve` | the gain from <u> to <y> shall stay below / above / within <curve> | **input**, **output**, **curve**, **side** |
 | `SensitivityPeak` | the sensitivity peak of the loop from <u> to <y> shall be at most <q> | **input**, **output**, **upper** |
 | `DelayMargin` | the delay margin from <u> to <y> shall be at least <duration> | **input**, **output**, **lower** |
+
+## Binding patterns
+
+Not requirements: what a signal is bound to. A subject attribute owns one usage of the definition, with every mandatory attribute bound.
+
+| Definition | What it states | Attributes (**mandatory**) |
+|---|---|---|
+| `FieldKpi` | A signal that is a key performance indicator of a field-solver result: operator applied to quantity over region, reduced over iterations or time by reduction, reported in unit, extracted by one extractor per tool. | **quantity**, **region**[*], **operator**, reduction, **unit**, **extraction**[*], conversion, convergence, measure, averaging, singularity, frequencyBand, uncertainty, description |
+| `Uncertainty` | The true value lies in [value - lower, value + upper] with probability confidence (the uncertainty slot of `FieldKpi`; usable on any signal). | **lower**, **upper**, confidence, method (`UncertaintyMethod`), note |
