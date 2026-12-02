@@ -41,6 +41,7 @@ A comparison on a Real has only `<=` and `>=`: in the phrases below, `below` mea
 | `PeakGain` | the peak gain from <u> to <y> shall be at most <q> | **input**, **output**, **upper** |
 | `DcGain` | the dc gain from <u> to <y> shall be between <q> and <q> | **input**, **output**, **lower**, **upper** |
 | `GainWithinCurve` | the gain from <u> to <y> shall stay below / above / within <curve> | **input**, **output**, **curve**, **side** |
+| `PhaseWithinCurve` | the phase from <u> to <y> shall stay below / above / within <curve> | **input**, **output**, **curve**, **side** |
 | `SensitivityPeak` | the sensitivity peak of the loop from <u> to <y> shall be at most <q> | **input**, **output**, **upper** |
 | `DelayMargin` | the delay margin from <u> to <y> shall be at least <duration> | **input**, **output**, **lower** |
 
