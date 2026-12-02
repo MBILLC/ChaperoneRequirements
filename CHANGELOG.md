@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.20.0 — 2026-12-02
+
+- `requirement def PhaseWithinCurve`: the phase of a frequency response held to a curve over frequency, *the phase from <u> to <y> shall stay below / above / within <curve>*, with `input`, `output`, `curve` (a DATA node of KIND `phase_curve`: Hz and degrees, (f, lower, upper) rows for `within`) and `side` (`EnvelopeSide`), as `GainWithinCurve` holds the gain. Chaperone evaluates it in Python: on a linearization, the phase of G unwrapped from the curve's lowest frequency; on a field solver's frequency-response samples, unwrapped sample to sample, with a warning when two samples differ by more than 90 degrees (Chaperone `Planning/FRF_PLAN.md` step 6). A new requirement shape (lock-step): the Modelica Requirements library gains no block, the frequency-response family being Python-only. `examples/` gain a usage of it. The version follows the Requirements library the corpus uses, 0.20.0.
+
 ## v0.19.1 — 2026-11-30
 
 - `calc def LimitCurve(table, x)`: the limit of a DATA node of KIND `limit_curve`, (x, limit) rows read linearly at x; outside its range the requirement is not applicable. It is the one-signal counterpart of `LimitTable(table, x, y)`: `require constraint { plant.'the tip vibration amplitude' <= LimitCurve("DATA-FS-CL-AmplitudeLimit", plant.'the excitation frequency') }` (Chaperone, `Planning/FIELD_SOLVER_PLAN.md` G1: a harmonic amplitude against a limit over the excitation frequency). No requirement shape changed: it is a limit inside the `hold` comparison, like `LimitTable`. The Modelica side is MSL's `CombiTable1Ds` (the Requirements library gains no block).

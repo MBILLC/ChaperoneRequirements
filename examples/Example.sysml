@@ -51,6 +51,7 @@ package Example {
         @ChaperoneData { uid = "DATA-POLE"; name = "the pole map"; kind = "convex_hull"; values = "-10, -10\n-1, -10\n-1, 10\n-10, 10\n-10, -10"; }
         @ChaperoneData { uid = "DATA-SPEC"; name = "the limit spectrum curve"; kind = "spectrum"; values = "10, 1\n100, 0.5"; fMax = "100"; fResolution = "1"; }
         @ChaperoneData { uid = "DATA-GAIN"; name = "the gain limit curve"; kind = "gain_curve"; values = "0.1, 3\n10, -20"; }
+        @ChaperoneData { uid = "DATA-PHASE"; name = "the phase limit curve"; kind = "phase_curve"; values = "0.1, -30\n10, -180"; }
         @ChaperoneData { uid = "DATA-TABLE"; name = "the limit table"; kind = "limit_table"; values = "0, 0, 10\n0, 20, 21\n100, 25, 26"; x = "Cabin_t"; y = "Cabin_alt"; unit = "degC"; }
         requirement <'REQ-EX-hold'> 'Example hold' {
             doc /* While the pack is on, the cabin temperature shall remain within 18 degC and 27 degC. */
@@ -407,6 +408,11 @@ package Example {
             subject plant : Example::Plants::Cabin;
             @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
         }
+        requirement <'REQ-EX-phase_env'> 'Example phase_env' {
+            doc /* The phase from the valve command to the valve position shall stay above the phase limit curve. */
+            subject plant : Example::Plants::Cabin;
+            @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
+        }
         requirement <'REQ-EX-sens'> 'Example sens' {
             doc /* The sensitivity peak of the loop from the valve command to the valve position shall be at most 6 dB. */
             subject plant : Example::Plants::Cabin;
@@ -499,6 +505,7 @@ package Example {
                 verify Example::example::'Example peak';
                 verify Example::example::'Example dc';
                 verify Example::example::'Example env';
+                verify Example::example::'Example phase_env';
                 verify Example::example::'Example sens';
                 verify Example::example::'Example dm';
                 verify Example::example::REQ_EX_comp;

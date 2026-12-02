@@ -355,6 +355,13 @@ package ChaperoneRequirements {
         attribute curve : String[1];
         attribute side : EnvelopeSide[1];
     }
+    requirement def PhaseWithinCurve :> TimedRequirement {
+        doc /* the phase from [u] to [y] shall stay below / above / within [curve] */
+        attribute input [1];
+        attribute output [1];
+        attribute curve : String[1];
+        attribute side : EnvelopeSide[1];
+    }
     requirement def SensitivityPeak :> TimedRequirement {
         doc /* the sensitivity peak of the loop from [u] to [y] shall be at most [q] */
         attribute input [1];
