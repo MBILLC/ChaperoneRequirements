@@ -547,6 +547,15 @@ package ExampleLibrary {
             attribute :>> upper = 4[Hz];
             @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
         }
+        requirement <'REQ-EX-eig_mass'> 'Example eig_mass' : ChaperoneRequirements::ModeFrequencyAtMost {
+            doc /* Every mode with a frequency below 50 Hz carrying at least 10 % of the mass in z shall have a frequency of at most 40 Hz. */
+            subject plant : ExampleLibrary::Plants::Cabin;
+            attribute :>> modeBelow = 50[Hz];
+            attribute :>> massAtLeast = 0.1;
+            attribute :>> massAxis = MassAxis::z;
+            attribute :>> upper = 40[Hz];
+            @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
+        }
         requirement <'REQ-EX-eig_tau'> 'Example eig_tau' : ChaperoneRequirements::SlowestModeTimeConstant {
             doc /* The slowest mode shall have a time constant of at most 10 s. */
             subject plant : ExampleLibrary::Plants::Cabin;
@@ -717,6 +726,7 @@ package ExampleLibrary {
                 verify ExampleLibrary::example::'Example eig_damp';
                 verify ExampleLibrary::example::'Example eig_fmin';
                 verify ExampleLibrary::example::'Example eig_fmax';
+                verify ExampleLibrary::example::'Example eig_mass';
                 verify ExampleLibrary::example::'Example eig_tau';
                 verify ExampleLibrary::example::'Example eig_region';
                 verify ExampleLibrary::example::'Example gm';

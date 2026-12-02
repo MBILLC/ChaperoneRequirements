@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.21.0 — 2026-12-02
+
+- The mode selector by effective mass (Chaperone `Planning/MODE_TABLE_PLAN.md` Q2): `ModeDamping`, `ModeFrequencyAtLeast` and `ModeFrequencyAtMost` gain `massAtLeast` (`Real`, the fraction of the total mass, 0.1 for 10 %) and `massAxis` (`enum def MassAxis { x; y; z; }`), bound together or not at all: *every mode [with a frequency ...] carrying at least <p> % of the mass in <axis> shall have ...*. Only the modes that carry at least that effective-mass fraction in the axis are held to the bound; a field solver's mode table gives the fractions (its `meff_<axis>` columns), a linearization's state matrix has none, and a requirement with the selector is then untested. A new requirement shape (lock-step): the Modelica Requirements library already has the block's side, `LinearAnalysis.ModeTableCheck`'s `meff` and `meffMin` (0.20.0), and gains nothing. `examples/` gain a usage of it.
+
 ## v0.20.0 — 2026-12-02
 
 - `requirement def PhaseWithinCurve`: the phase of a frequency response held to a curve over frequency, *the phase from <u> to <y> shall stay below / above / within <curve>*, with `input`, `output`, `curve` (a DATA node of KIND `phase_curve`: Hz and degrees, (f, lower, upper) rows for `within`) and `side` (`EnvelopeSide`), as `GainWithinCurve` holds the gain. Chaperone evaluates it in Python: on a linearization, the phase of G unwrapped from the curve's lowest frequency; on a field solver's frequency-response samples, unwrapped sample to sample, with a warning when two samples differ by more than 90 degrees (Chaperone `Planning/FRF_PLAN.md` step 6). A new requirement shape (lock-step): the Modelica Requirements library gains no block, the frequency-response family being Python-only. `examples/` gain a usage of it. The version follows the Requirements library the corpus uses, 0.20.0.
