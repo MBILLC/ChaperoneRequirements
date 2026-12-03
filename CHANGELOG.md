@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.22.0 — 2026-12-03
+
+- `enum def UncertaintyMethod` gains `combined`: an uncertainty that combines independent sources of different kinds -- a numerical one (`gridConvergence`) and a parametric one (`monteCarlo`, `polynomialChaos`) -- after ASME V&V 20. Each half-width over its coverage factor is a standard uncertainty; they add by root-sum-square, side by side, expanded to the stated confidence; a `statedEstimate` is a bound and adds linearly. Chaperone (`Planning/MODAL_UNCERTAINTY_PLAN.md` step 4) writes it for a mode table whose band combines the grid study per mode with a Monte Carlo over the material's modulus, density and loss factor, and for a value stated by a trace and an overlay of different kinds. No requirement shape changed; the Modelica Requirements library takes any half-widths and gains nothing.
+
 ## v0.21.0 — 2026-12-02
 
 - The mode selector by effective mass (Chaperone `Planning/MODE_TABLE_PLAN.md` Q2): `ModeDamping`, `ModeFrequencyAtLeast` and `ModeFrequencyAtMost` gain `massAtLeast` (`Real`, the fraction of the total mass, 0.1 for 10 %) and `massAxis` (`enum def MassAxis { x; y; z; }`), bound together or not at all: *every mode [with a frequency ...] carrying at least <p> % of the mass in <axis> shall have ...*. Only the modes that carry at least that effective-mass fraction in the axis are held to the bound; a field solver's mode table gives the fractions (its `meff_<axis>` columns), a linearization's state matrix has none, and a requirement with the selector is then untested. A new requirement shape (lock-step): the Modelica Requirements library already has the block's side, `LinearAnalysis.ModeTableCheck`'s `meff` and `meffMin` (0.20.0), and gains nothing. `examples/` gain a usage of it.

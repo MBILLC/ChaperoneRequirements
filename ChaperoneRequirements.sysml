@@ -115,7 +115,7 @@ package ChaperoneRequirements {
     requirement def AllOf :> TimedRequirement { doc /* Every nested requirement holds: <response> and <response>. */ }
     requirement def AnyOf :> TimedRequirement { doc /* Some nested requirement holds: <response> or <response>. */ }
 
-    enum def UncertaintyMethod { gridConvergence; monteCarlo; polynomialChaos; statedEstimate; other; }
+    enum def UncertaintyMethod { gridConvergence; monteCarlo; polynomialChaos; statedEstimate; other; combined; }
     attribute def Uncertainty {
         doc /* The true value lies in [value - lower, value + upper] with probability confidence; lower and upper
              * are half-widths, >= 0, in the value's unit (Planning/UNCERTAINTY_PLAN.md, decision D4). */
