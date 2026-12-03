@@ -29,9 +29,9 @@ A comparison on a Real has only `<=` and `>=`: in the phrases below, `below` mea
 | `StepDecayRatio` | the decay ratio of <signal> shall be at most <d> | **signal**, target, reference, **upper** |
 | `EigenvalueRealPart` | every eigenvalue shall have a real part below <q> | **upper** |
 | `PlantStable` | the plant shall be stable | — |
-| `ModeDamping` | every mode [with a frequency ...] shall have a damping ratio of at least <z> | modeAbove, modeBelow, **lower** |
-| `ModeFrequencyAtLeast` | every mode [...] shall have a frequency of at least <f> | modeAbove, modeBelow, **lower** |
-| `ModeFrequencyAtMost` | every mode [...] shall have a frequency of at most <f> | modeAbove, modeBelow, **upper** |
+| `ModeDamping` | every mode [with a frequency ...] [carrying at least <p> of the mass in <axis>] shall have a damping ratio of at least <z> | modeAbove, modeBelow, massAtLeast, massAxis, **lower** |
+| `ModeFrequencyAtLeast` | every mode [...] shall have a frequency of at least <f> | modeAbove, modeBelow, massAtLeast, massAxis, **lower** |
+| `ModeFrequencyAtMost` | every mode [...] shall have a frequency of at most <f> | modeAbove, modeBelow, massAtLeast, massAxis, **upper** |
 | `SlowestModeTimeConstant` | the slowest mode shall have a time constant of at most <duration> | **upper** |
 | `EigenvaluesWithinMap` | every eigenvalue shall lie within <map> | **map** |
 | `GainMargin` | the gain margin from <u> to <y> shall be at least <q> | **input**, **output**, **lower** |

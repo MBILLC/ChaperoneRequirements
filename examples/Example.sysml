@@ -363,6 +363,11 @@ package Example {
             subject plant : Example::Plants::Cabin;
             @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
         }
+        requirement <'REQ-EX-eig_mass'> 'Example eig_mass' {
+            doc /* Every mode with a frequency below 50 Hz carrying at least 10 % of the mass in z shall have a frequency of at most 40 Hz. */
+            subject plant : Example::Plants::Cabin;
+            @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
+        }
         requirement <'REQ-EX-eig_tau'> 'Example eig_tau' {
             doc /* The slowest mode shall have a time constant of at most 10 s. */
             subject plant : Example::Plants::Cabin;
@@ -496,6 +501,7 @@ package Example {
                 verify Example::example::'Example eig_damp';
                 verify Example::example::'Example eig_fmin';
                 verify Example::example::'Example eig_fmax';
+                verify Example::example::'Example eig_mass';
                 verify Example::example::'Example eig_tau';
                 verify Example::example::'Example eig_region';
                 verify Example::example::'Example gm';

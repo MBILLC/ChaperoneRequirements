@@ -11,6 +11,7 @@ package ChaperoneRequirements {
     enum def ScopeKind { everyInterval; untilEvent; afterEvent; afterFor; afterUntil; firstFor; fromTo; }
     enum def TriggerKind { rising; falling; changing; stepping; }
     enum def StepTargetKind { stepping; final; reference; }
+    enum def MassAxis { x; y; z; }
     enum def EnvelopeSide { below; above; within; }
 
     calc def Within {
@@ -286,21 +287,27 @@ package ChaperoneRequirements {
         doc /* the plant shall be stable */
     }
     requirement def ModeDamping :> TimedRequirement {
-        doc /* every mode [with a frequency ...] shall have a damping ratio of at least [z] */
+        doc /* every mode [with a frequency ...] [carrying at least [p] of the mass in [axis]] shall have a damping ratio of at least [z] */
         attribute modeAbove : FrequencyValue[0..1];
         attribute modeBelow : FrequencyValue[0..1];
+        attribute massAtLeast : Real[0..1];
+        attribute massAxis : MassAxis[0..1];
         attribute lower : Real[1];
     }
     requirement def ModeFrequencyAtLeast :> TimedRequirement {
         doc /* every mode [...] shall have a frequency of at least [f] */
         attribute modeAbove : FrequencyValue[0..1];
         attribute modeBelow : FrequencyValue[0..1];
+        attribute massAtLeast : Real[0..1];
+        attribute massAxis : MassAxis[0..1];
         attribute lower : FrequencyValue[1];
     }
     requirement def ModeFrequencyAtMost :> TimedRequirement {
         doc /* every mode [...] shall have a frequency of at most [f] */
         attribute modeAbove : FrequencyValue[0..1];
         attribute modeBelow : FrequencyValue[0..1];
+        attribute massAtLeast : Real[0..1];
+        attribute massAxis : MassAxis[0..1];
         attribute upper : FrequencyValue[1];
     }
     requirement def SlowestModeTimeConstant :> TimedRequirement {
