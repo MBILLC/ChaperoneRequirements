@@ -152,6 +152,11 @@ package ChaperoneRequirements {
         attribute lower : DurationValue[0..1];
         attribute upper : DurationValue[0..1];
     }
+    requirement def RegionFraction :> TimedRequirement {
+        doc /* [state] shall be ... over at least / at most [%] of the region */
+        attribute lower : ScalarQuantityValue[0..1];
+        attribute upper : ScalarQuantityValue[0..1];
+    }
     requirement def EventCount :> TimedRequirement {
         doc /* [event] shall become ... at most / at least [n] times; shall not become ... */
         attribute edge : Boolean[1];

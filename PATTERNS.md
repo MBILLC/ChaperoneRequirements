@@ -8,6 +8,7 @@ A comparison on a Real has only `<=` and `>=`: in the phrases below, `below` mea
 |---|---|---|
 | `Hold` | <state> shall be ... / shall remain within ... [, except for at most <budget> ...] | a `require constraint` |
 | `AccumulatedDuration` | <state> shall be ... for at least / at most <duration> in total | lower, upper; a `require constraint` |
+| `RegionFraction` | <state> shall be ... over at least / at most <%> of the region | lower, upper; a `require constraint` |
 | `EventCount` | <event> shall become ... at most / at least <n> times; shall not become ... | **edge**, lower, upper |
 | `EventFrequency` | <event> shall become ... at a frequency of at most <f> | **edge**, **upper** |
 | `SlidingDuration` | <state> shall be ... for at most <duration> continuously / in total within any <window> | lower, upper, **window**, **accumulated**; a `require constraint` |
