@@ -269,6 +269,21 @@ package ExampleLibrary {
             assume constraint { plant.'the pack is on' }
             require constraint { plant.'the door is open' }
         }
+        requirement <'REQ-EX-region'> 'Example region' : ChaperoneRequirements::RegionFraction {
+            doc /* The cabin temperature shall be above 30 degC over at most 5 % of the region. */
+            subject plant : ExampleLibrary::Plants::Cabin;
+            attribute :>> upper = 5['%'];
+            @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
+            require constraint { plant.'the cabin temperature' >= 30['°C_abs'] }
+        }
+        requirement <'REQ-EX-region_band'> 'Example region_band' : ChaperoneRequirements::RegionFraction {
+            doc /* The bus voltage shall remain within 200 V and 240 V over between 80 % and 100 % of the region. */
+            subject plant : ExampleLibrary::Plants::Cabin;
+            attribute :>> lower = 80['%'];
+            attribute :>> upper = 100['%'];
+            @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
+            require constraint { Within(plant.'the bus voltage', 200[V], 240[V]) }
+        }
         requirement <'REQ-EX-dwell'> 'Example dwell' : ChaperoneRequirements::AccumulatedDuration {
             doc /* When the pack becomes on, the pack shall stay on for at least 10 min. */
             subject plant : ExampleLibrary::Plants::Cabin;
@@ -693,6 +708,8 @@ package ExampleLibrary {
                 verify ExampleLibrary::example::'Example torque2';
                 verify ExampleLibrary::example::'Example negative';
                 verify ExampleLibrary::example::'Example duration';
+                verify ExampleLibrary::example::'Example region';
+                verify ExampleLibrary::example::'Example region_band';
                 verify ExampleLibrary::example::'Example dwell';
                 verify ExampleLibrary::example::'Example count';
                 verify ExampleLibrary::example::'Example never';

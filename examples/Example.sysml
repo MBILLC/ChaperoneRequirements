@@ -198,6 +198,16 @@ package Example {
             subject plant : Example::Plants::Cabin;
             @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
         }
+        requirement <'REQ-EX-region'> 'Example region' {
+            doc /* The cabin temperature shall be above 30 degC over at most 5 % of the region. */
+            subject plant : Example::Plants::Cabin;
+            @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
+        }
+        requirement <'REQ-EX-region_band'> 'Example region_band' {
+            doc /* The bus voltage shall remain within 200 V and 240 V over between 80 % and 100 % of the region. */
+            subject plant : Example::Plants::Cabin;
+            @ChaperoneReq { verificationMethod = "Simulation"; rationale = "A rationale with \"quotes\", a \\ backslash and a second\nline."; tags = "example"; }
+        }
         requirement <'REQ-EX-dwell'> 'Example dwell' {
             doc /* When the pack becomes on, the pack shall stay on for at least 10 min. */
             subject plant : Example::Plants::Cabin;
@@ -468,6 +478,8 @@ package Example {
                 verify Example::example::'Example torque2';
                 verify Example::example::'Example negative';
                 verify Example::example::'Example duration';
+                verify Example::example::'Example region';
+                verify Example::example::'Example region_band';
                 verify Example::example::'Example dwell';
                 verify Example::example::'Example count';
                 verify Example::example::'Example never';

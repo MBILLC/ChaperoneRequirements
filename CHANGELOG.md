@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.23.0 — 2026-12-04
+
+- `requirement def RegionFraction`: a spatial measure, *<state> shall be ... over at least / at most <p> % of the region*, with `lower` and `upper` (percent quantities, `ScalarQuantityValue`: `5 [%]`) and the checked state as its `require constraint`, as `AccumulatedDuration` bounds a state's time. "The region" is that of the field KPI the state reads (a `FieldKpi`'s `region`). Chaperone evaluates it in Python over a field trace whose places carry weights (each node's tributary volume, each CFD face's area): per run, the weighted fraction of the region where the state holds, held to the limits; a field without weights, a cloud of design points and a transient test case are untested (Chaperone `Planning/FIELD_KPI_SHAPES_PLAN.md` step 4). A new requirement shape (lock-step): the Modelica Requirements library gains `ChecksInFixedWindow.RegionFraction`, the same check over the n places of a discretized model at every instant. `examples/` gain two usages of it.
+
 ## v0.22.0 — 2026-12-03
 
 - `enum def UncertaintyMethod` gains `combined`: an uncertainty that combines independent sources of different kinds -- a numerical one (`gridConvergence`) and a parametric one (`monteCarlo`, `polynomialChaos`) -- after ASME V&V 20. Each half-width over its coverage factor is a standard uncertainty; they add by root-sum-square, side by side, expanded to the stated confidence; a `statedEstimate` is a bound and adds linearly. Chaperone (`Planning/MODAL_UNCERTAINTY_PLAN.md` step 4) writes it for a mode table whose band combines the grid study per mode with a Monte Carlo over the material's modulus, density and loss factor, and for a value stated by a trace and an overlay of different kinds. No requirement shape changed; the Modelica Requirements library takes any half-widths and gains nothing.
